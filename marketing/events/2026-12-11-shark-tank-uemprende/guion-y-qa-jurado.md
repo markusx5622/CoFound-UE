@@ -9,73 +9,71 @@
 
 ## 1. Guión Palabra por Palabra (Cronometrado)
 
-### Slide 1 — Portada y Gancho (`0:00 – 0:20` · ~45 palabras)
+### Slide 1 — Portada y Gancho (`0:00 – 0:15` · ~38 palabras)
 *(Mirando al jurado y luego al público. Tono firme, tranquilo, sin correr).*
 
 > «Buenas tardes al jurado y a todos los que estáis hoy aquí.  
-> Soy Marc Cubero, estudiante de Ingeniería de Organización Industrial, y he creado **CoFound UE**.  
-> Hoy vengo a resolver un problema que casi todos los que estamos en esta sala hemos vivido en la universidad.»
+> Soy Marc Cubero, estudiante de Ingeniería de Organización Industrial, y he creado **CoFound UE** para resolver un problema que casi todos en esta sala hemos vivido en el campus.»
 
 ---
 
-### Slide 2 — El Problema Real: Turia × Alameda (`0:20 – 0:50` · ~70 palabras)
+### Slide 2 — El Problema Real: Turia × Alameda (`0:15 – 0:45` · ~68 palabras)
 *(Señala los dos bloques de campus en pantalla).*
 
-> «En Valencia tenemos dos campus a solo veinte minutos a pie: en **Turia** convivimos perfiles de Ingeniería, Tech, Diseño, Marketing y ADE; y en **Alameda** hay cientos de estudiantes de Fisioterapia, CAFYD, Biotecnología, Odontología y Nutrición.  
-> Sin embargo, cuando toca montar un TFG, un reto o una startup, el noventa por ciento de los equipos se forman solo con quien se sienta al lado en clase.  
+> «En Valencia tenemos dos campus a solo veinte minutos a pie: en **Turia** convivimos perfiles de Ciencias Sociales y STEAM —Ingeniería, Ciencia de Datos, Diseño, ADE, Marketing o Derecho—; y en **Alameda** están Ciencias de la Salud y Deporte.  
+> Sin embargo, cuando toca montar un TFG, un reto o una startup, la gran mayoría de equipos se forman solo con quien se sienta al lado en clase.  
 > El talento sobra. Lo que falla es que nunca nos cruzamos a tiempo.»
 
 ---
 
-### Slide 3 — El Producto en Producción (`0:50 – 1:30` · ~85 palabras)
+### Slide 3 — El Producto en Producción (`0:45 – 1:20` · ~80 palabras)
 *(Señala el teléfono real proyectado).*
 
 > «Para romper esa barrera nace **CoFound UE**, y no es un mockup ni un PowerPoint: **ya está en producción hoy mismo en `cofoundue.es`**.  
-> Funciona en tres pasos muy simples:  
-> Primero, publicas tu **Reto Académico, TFG o Startup Real** usando una plantilla guiada e indicas hasta diez perfiles que necesitas.  
-> Segundo, estudiantes de otras facultades descubren tu proyecto y se postulan eligiendo su rol con una breve presentación.  
-> Y tercero, esa presentación abre automáticamente un **chat privado uno a uno en tiempo real** para cerrar el equipo y empezar a construir.»
+> Funciona en tres pasos simples:  
+> Primero, publicas tu **Reto Académico, TFG o Startup Real** con plantilla guiada indicando hasta diez perfiles que buscas.  
+> Segundo, alumnos de otras facultades descubren tu proyecto y se postulan eligiendo su rol.  
+> Y tercero, esa postulación abre automáticamente un **chat privado uno a uno en tiempo real** para cerrar equipo y empezar.»
 
 ---
 
-### Slide 4 — Por qué Funciona: Confianza e Ingeniería Real (`1:30 – 2:05` · ~75 palabras)
-*(Tono técnico y seguro — aquí te ganas al jurado de empresarios).*
+### Slide 4 — Ventaja Competitiva y Confianza (`1:20 – 1:45` · ~58 palabras)
+*(Directo al porqué de negocio frente a alternativas actuales).*
 
-> «¿Por qué no sirve un grupo de WhatsApp o LinkedIn? Porque en WhatsApp los mensajes mueren en dos horas y solo llegan a tu clase; y en LinkedIn da vértigo publicar una idea verde de TFG.  
-> **CoFound UE** es un espacio privado y cerrado únicamente a correos verificados de la Universidad Europea (`@live.uem.es` y `@universidadeuropea.es`), validado tanto en la app como en el servidor.  
-> Es una PWA instalable pensada para el móvil, **bilingüe español-inglés** para nuestra comunidad internacional, cumple RGPD por diseño y pasa **41 tests automatizados de seguridad** en cada despliegue.»
-
----
-
-### Slide 5 — Tracción, Métricas y Escalado (`2:05 – 2:35` · ~65 palabras)
-*(Mira directamente al jurado de empresarios).*
-
-> «Nuestro enfoque es pragmático: empezamos con un **piloto acotado y medible en Turia y Alameda**, 100 % gratuito para alumnos y con costes de infraestructura cercanos a cero.  
-> Medimos tres métricas claras: usuarios activos semanales, conversión de postulaciones a equipos y tiempo hasta cerrar perfil.  
-> A futuro, el modelo escala en dos vías: **licencia *white-label* para universidades** que quieran activar el emprendimiento entre facultades, y conexión de **empresas y aceleradoras** con talento universitario ya validado con proyectos reales.»
+> «¿Por qué no sirve WhatsApp o LinkedIn? En WhatsApp los mensajes mueren en dos horas dentro de tu propia clase; y LinkedIn impone demasiado para una idea verde de TFG.  
+> **CoFound UE** blinda un espacio privado solo con correo institucional verificado (`@live.uem.es` y `@universidadeuropea.es`), bilingüe español-inglés, instalable como app móvil sin pasar por tiendas y auditado con RGPD por diseño y 41 tests de seguridad.»
 
 ---
 
-### Slide 6 — Cierre y Llamada a la Acción en Directo (`2:35 – 3:00` · ~55 palabras)
+### Slide 5 — Piloto, Métricas y Escalado B2B (`1:45 – 2:35` · ~105 palabras)
+*(Mira directamente al jurado — este es el bloque clave de validación y negocio).*
+
+> «Nuestra estrategia evita el fallo típico de un marketplace: el arranque en frío. No lanzamos para toda España de golpe, sino un **piloto hiperacotado en Turia y Alameda** para concentrar liquidez, con adquisición física medida mediante **QR UTM diferenciados por campus**, visitas a aulas y coste de servidores cercano a cero.  
+> Hemos fijado una **hipótesis falsable a ocho semanas** con tres metas claras: alcanzar al menos **80 cuentas verificadas y 15 proyectos activos**, convertir un **30 % de postulaciones en chat iniciado** y formar al menos **5 equipos inter-campus reales**.  
+> Validada la densidad en Valencia, el escalado es B2B —nunca cobrando al alumno—: expansión a Madrid, Canarias y Alicante mediante **licencia *white-label* anual para universidades** y **retos patrocinados para empresas** que buscan talento validado.»
+
+---
+
+### Slide 6 — Cierre y Llamada a la Acción en Directo (`2:35 – 3:00` · ~52 palabras)
 *(Pausa de 1 segundo, sonrisa segura, señala el QR gigante y abre el turno de preguntas sin cambiar de diapositiva).*
 
 > «Lo mejor de CoFound UE es que **podéis probarla ahora mismo**.  
-> Si sois estudiantes o docentes de la Europea, sacad el móvil, escanead el QR que tenéis en pantalla y en sesenta segundos tenéis vuestro perfil creado.  
-> Incluso los proyectos que acabáis de escuchar hoy en este Shark Tank pueden subir aquí los perfiles que necesiten esta misma tarde.  
-> Muchas gracias — quedo a disposición del jurado para cualquier pregunta.»
+> Si sois estudiantes o docentes de la Europea, sacad el móvil, escanead el QR en pantalla y cread vuestro perfil con vuestro correo institucional.  
+> Los proyectos que acabáis de escuchar en este Shark Tank podéis subir hoy mismo los perfiles que buscáis.  
+> Muchas gracias — quedo a disposición del jurado.»
 
 ---
 
 ## 2. Batería de Respuestas a Preguntas Difíciles del Jurado (Q&A)
 
 ### P1. «¿Cómo resuelves el problema del huevo y la gallina (*cold-start*)?»
-> «Precisamente por eso no hemos lanzado "para toda España", sino un piloto hiperacotado en dos campus donde tenemos acceso directo físico. Hemos combinado tres palancas: primero, un escaparate oficial de proyectos de referencia para que nadie entre a una sala vacía; segundo, siembra previa esta semana con primeros proyectos reales de compañeros; y tercero, captación presencial en aulas, cartelería segmentada por campus y clubes como UEmprende. En un campus cerrado, con 10–15 proyectos activos reales ya se genera movimiento orgánico.»
+> «Precisamente por eso no hemos lanzado "para toda España", sino un piloto hiperacotado en dos campus donde tenemos acceso directo físico. Hemos combinado tres palancas: primero, un escaparate oficial de proyectos de referencia para que nadie entre a una sala vacía; segundo, siembra previa esta semana con primeros proyectos reales de compañeros; y tercero, captación presencial en aulas, cartelería A4/A3 con QR UTM diferenciados por campus y clubes como UEmprende. En un campus cerrado, con 15 proyectos activos reales ya se genera movimiento orgánico.»
 
 ### P2. «¿Cómo vais a ganar dinero / cuál es el modelo de negocio?»
-> «En el piloto, el usuario estudiante no paga nada: priorizamos densidad y liquidez porque nuestra arquitectura sobre Firebase y Vercel nos permite operar con coste cercano a cero. Cuando validemos las métricas de retención en Valencia, la monetización es B2B, no al estudiante: por un lado, licencia institucional o *white-label* a universidades (empleabilidad e innovación docente entre grados); y por otro, acceso patrocinado para empresas y aceleradoras que buscan fichar talento universitario que ya ha demostrado capacidad de ejecutar proyectos reales.»
+> «En el piloto, el usuario estudiante no paga nada: priorizamos densidad y liquidez porque nuestra arquitectura sobre Firebase y Vercel nos permite operar con coste de servidores cercano a cero. Cuando validemos nuestras metas a 8 semanas en Valencia, la monetización es B2B, nunca al estudiante: primero, licencia institucional anual o *white-label* para universidades (empleabilidad e innovación docente entre grados); y segundo, retos patrocinados y acceso a talento para empresas que buscan estudiantes con proyectos reales.»
 
 ### P3. «¿Qué os diferencia de LinkedIn, WhatsApp o un foro de la universidad?»
-> «Dos cosas: fricción e intención. WhatsApp no tiene estructura ni alcance entre facultades. LinkedIn es un escaparate formal donde casi ningún alumno de 2.º o 3.º se atreve a publicar una idea en fase cero de TFG. Y los foros internos tradicionales son lentos y nadie los abre en el móvil. CoFound UE reduce todo a un flujo mobile-first de 60 segundos: perfiles verificados UE, roles concretos buscados y chat privado inmediato.»
+> «Dos cosas: fricción e intención. WhatsApp no tiene estructura ni alcance entre facultades. LinkedIn es un escaparate formal donde casi ningún alumno de 2.º o 3.º se atreve a publicar una idea en fase cero de TFG. Y los foros internos tradicionales son lentos y nadie los abre en el móvil. CoFound UE reduce todo a un flujo mobile-first directo: perfiles verificados UE, roles concretos buscados y chat privado inmediato.»
 
 ### P4. «¿Tienes permiso de la Universidad Europea para usar "UE" o qué pasa con la marca y el RGPD?»
 > «Somos 100 % transparentes desde el primer día: CoFound UE se declara explícitamente en la web, en el aviso legal y en cada soporte como una **iniciativa estudiantil independiente sin afiliación oficial con la Universidad Europea**. El dominio institucional se usa exclusivamente como filtro técnico de verificación de comunidad. Y en privacidad, aplicamos RGPD por diseño: ningún email se expone en perfiles públicos, pedimos consentimiento explícito y el usuario puede borrar su cuenta y todos sus datos en cascada con un clic previa reautenticación.»
@@ -91,7 +89,7 @@
 > «He diseñado y desarrollado la plataforma completa yo mismo —frontend, reglas de seguridad en backend, testing automatizado en CI, despliegue y material de lanzamiento— aplicando metodologías de Ingeniería de Organización Industrial y herramientas modernas de desarrollo asistido por IA para iterar muy rápido sin sacrificar calidad ni seguridad. Justo ahora, con el piloto abierto, el siguiente paso es validar tracción y sumar perfiles que empujen la parte de comunidad en campus.»
 
 ### P8. «¿Y si mañana un alumno de Madrid o Canarias quiere usarla?»
-> «La arquitectura ya está preparada para ello: el filtro de dominio (`@live.uem.es` / `@universidadeuropea.es`) ya cubre a toda la Universidad Europea y el selector de campus es un catálogo configurable en cinco minutos. Mantenemos el piloto acotado a Turia y Alameda de forma deliberada para no diluir la liquidez inicial; en cuanto validemos conversión aquí, activar Madrid, Canarias y Alicante es inmediato.»
+> «La arquitectura ya está preparada para ello: el filtro de dominio (`@live.uem.es` / `@universidadeuropea.es`) ya cubre a toda la Universidad Europea y el selector de campus es un catálogo configurable al instante. Mantenemos el piloto acotado a Turia y Alameda de forma deliberada para no diluir la liquidez inicial; en cuanto validemos conversión aquí, activar Madrid, Canarias y Alicante es inmediato.»
 
 ---
 
