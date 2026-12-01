@@ -40,6 +40,11 @@ const jsonLd = {
       alternateName: ["cofoundue", "CoFoundUE"],
       url: SITE_URL,
       logo: `${SITE_URL}/CoFoundUE_logo.png?v=2`,
+      sameAs: [
+        "https://www.instagram.com/cofoundue/",
+        "https://www.linkedin.com/company/cofound-ue/",
+        "https://github.com/markusx5622/CoFound-UE",
+      ],
     },
   ],
 };
