@@ -1,4 +1,4 @@
-# Guión Cronometrado (3:00 min) + Defensa ante el Jurado — Shark Tank 11D
+# Guión Cronometrado (3:00 min) + Defensa ante el Jurado — Winter Pitches 2026 (11D)
 
 - **Evento:** Jornada Club UEmprende · Universidad Europea de Valencia (11 de diciembre).
 - **Tiempo oficial del pitch:** **3 minutos exactos** (~395 palabras a ritmo natural pausado de ~130 palabras/min).
@@ -59,7 +59,7 @@
 
 > «Lo mejor de CoFound UE es que **podéis probarla ahora mismo**.  
 > Si sois estudiantes o docentes de la Europea, sacad el móvil, escanead el QR en pantalla y cread vuestro perfil con vuestro correo institucional.  
-> Los proyectos que acabáis de escuchar en este Shark Tank podéis subir hoy mismo los perfiles que buscáis.  
+> Los proyectos que acabáis de escuchar en estos Winter Pitches 2026 podéis subir hoy mismo los perfiles que buscáis.  
 > Muchas gracias — quedo a disposición del jurado.»
 
 ---

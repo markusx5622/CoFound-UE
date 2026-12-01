@@ -1,6 +1,6 @@
-# CoFound UE — Pack Oficial Shark Tank UEmprende (11 de Diciembre)
+# CoFound UE — Pack Oficial Winter Pitches 2026 · UEmprende (11 de Diciembre)
 
-Material oficial de preparación y defensa de **CoFound UE** para la sesión de pitches estilo *Shark Tank* (3 minutos) en la jornada del **Club UEmprende** de la Universidad Europea de Valencia (11 de diciembre).
+Material oficial de preparación y defensa de **CoFound UE** para la sesión de pitches **Winter Pitches 2026** (3 minutos) en la jornada del **Club UEmprende** de la Universidad Europea de Valencia (11 de diciembre).
 
 ---
 
