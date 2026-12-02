@@ -172,7 +172,7 @@ export default function ProyectoDetalle() {
         createdAt: serverTimestamp(),
       });
 
-      // Enviar la nota/perfil seleccionado como primer mensaje de chat de forma atómica
+      // Enviar la nota/perfil seleccionado como primer mensaje en el chat tras crear la postulación
       const introParts: string[] = [];
       if (selectedProfile && note) {
         introParts.push(`[${t("projectDetail.applyRoleMessagePrefix")}: ${selectedProfile}]`);
@@ -184,6 +184,7 @@ export default function ProyectoDetalle() {
       }
 
       const introText = introParts.join("\n").trim().slice(0, 1000);
+      let introMessageFailed = false;
       if (introText) {
         try {
           const batch = writeBatch(db);
@@ -200,13 +201,18 @@ export default function ProyectoDetalle() {
           });
           await batch.commit();
         } catch (msgError) {
+          introMessageFailed = true;
           reportClientError("project_apply_intro_message", msgError);
         }
       }
 
       setHasApplied(true);
       setShowApplyModal(false);
-      toast.success(t("projectDetail.applySuccessToast"));
+      if (introMessageFailed) {
+        toast.warning(t("projectDetail.applySuccessWithoutNoteToast"));
+      } else {
+        toast.success(t("projectDetail.applySuccessToast"));
+      }
     } catch (error) {
       reportClientError("project_apply", error);
       toast.error(t("projectDetail.applyErrorToast"));

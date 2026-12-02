@@ -102,8 +102,11 @@ export default function Mensajes() {
     let applicantDocs: any[] = [];
     let creatorDocs: any[] = [];
     const usersCache = new Map<string, UserData>();
+    let isCancelled = false;
+    let latestRunId = 0;
 
     const updateConversationsList = async () => {
+      const runId = ++latestRunId;
       try {
         const allConvos = [...applicantDocs, ...creatorDocs];
         const uniqueConvosMap = new Map<string, any>();
@@ -130,6 +133,8 @@ export default function Mensajes() {
           } as Conversation;
         }));
 
+        if (isCancelled || runId !== latestRunId) return;
+
         enhancedConvos.sort((a, b) => {
           const timeA = getTimestampMillis(a.lastMessageAt) || getTimestampMillis(a.createdAt);
           const timeB = getTimestampMillis(b.lastMessageAt) || getTimestampMillis(b.createdAt);
@@ -147,9 +152,13 @@ export default function Mensajes() {
           }
         }
       } catch (error) {
-        reportClientError("messages_update_conversations", error);
+        if (!isCancelled) {
+          reportClientError("messages_update_conversations", error);
+        }
       } finally {
-        setLoading(false);
+        if (!isCancelled && runId === latestRunId) {
+          setLoading(false);
+        }
       }
     };
 
@@ -157,19 +166,24 @@ export default function Mensajes() {
       applicantDocs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       updateConversationsList();
     }, (err) => {
-      reportClientError("messages_listen_applicant", err);
-      setLoading(false);
+      if (!isCancelled) {
+        reportClientError("messages_listen_applicant", err);
+        setLoading(false);
+      }
     });
 
     const unsubCreator = onSnapshot(qCreator, (snapshot) => {
       creatorDocs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
       updateConversationsList();
     }, (err) => {
-      reportClientError("messages_listen_creator", err);
-      setLoading(false);
+      if (!isCancelled) {
+        reportClientError("messages_listen_creator", err);
+        setLoading(false);
+      }
     });
 
     return () => {
+      isCancelled = true;
       unsubApp();
       unsubCreator();
     };

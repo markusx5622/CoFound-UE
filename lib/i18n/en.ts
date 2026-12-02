@@ -272,6 +272,7 @@ export const en: Dictionary = {
     mustLoginToast: "You must sign in to apply",
     cannotApplyOwnToast: "You cannot apply to your own project",
     applySuccessToast: "Successfully applied to project",
+    applySuccessWithoutNoteToast: "Application submitted, but your intro note could not be sent. You can write it from the chat.",
     applyErrorToast: "There was an error submitting your application",
     notFoundTitle: "Project not found",
     backToDashboard: "Back to Dashboard",

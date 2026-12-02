@@ -270,6 +270,7 @@ export const es = {
     mustLoginToast: "Debes iniciar sesión para postularte",
     cannotApplyOwnToast: "No puedes postularte a tu propio proyecto",
     applySuccessToast: "Te has postulado correctamente",
+    applySuccessWithoutNoteToast: "Te has postulado correctamente, pero no se pudo enviar tu nota inicial. Escríbela desde el chat.",
     applyErrorToast: "Hubo un error al enviar tu postulación",
     notFoundTitle: "Proyecto no encontrado",
     backToDashboard: "Volver al Dashboard",

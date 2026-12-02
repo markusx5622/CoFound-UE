@@ -1,12 +1,11 @@
 // SW de producción para instalabilidad PWA y degradación elegante offline.
 // Nunca cachea datos de Firebase Auth, Firestore ni rutas de API.
 
-const CACHE_VERSION = "v3";
+const CACHE_VERSION = "v4";
 const STATIC_CACHE = `cofound-static-${CACHE_VERSION}`;
 
 const STATIC_ASSETS = [
   "/CoFoundUE_logo.png",
-  "/CoFoundUE_banner.png",
   "/favicon.ico",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
@@ -131,7 +130,6 @@ self.addEventListener("fetch", (event) => {
   const isStaticAsset =
     url.origin === self.location.origin &&
     (url.pathname === "/CoFoundUE_logo.png" ||
-      url.pathname === "/CoFoundUE_banner.png" ||
       url.pathname === "/favicon.ico" ||
       url.pathname.startsWith("/icons/"));
 
