@@ -1,7 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
-import { es, Dictionary } from "@/lib/i18n/es";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState, ReactNode } from "react";
+import { es } from "@/lib/i18n/es";
 import { en } from "@/lib/i18n/en";
 
 type Language = "es" | "en";
@@ -9,7 +9,7 @@ type Language = "es" | "en";
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
-  t: (key: string, params?: Record<string, any>) => any;
+  t: (key: string, params?: Record<string, string | number>) => any;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -32,34 +32,35 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     setMounted(true);
   }, []);
 
-  const setLanguage = (lang: Language) => {
+  const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
     localStorage.setItem("cofoundue_lang", lang);
     document.documentElement.lang = lang;
-  };
+  }, []);
 
-  const t = (key: string, params?: Record<string, any>): any => {
-    // Para simplificar y evitar problemas con TypeScript, usaremos un acceso dinámico
+  // Mantener "es" en el primer render cliente para evitar hydration mismatch;
+  // si el idioma guardado ya es "es", effectiveLanguage no cambia y t conserva su referencia.
+  const effectiveLanguage: Language = mounted ? language : "es";
+
+  const t = useCallback((key: string, params?: Record<string, string | number>): any => {
     const keys = key.split(".");
-    let current: any = language === "en" ? en : es;
-    
-    // Fallback a español si la clave falta en inglés
-    let fallbackCurrent: any = es;
+    let current: unknown = effectiveLanguage === "en" ? en : es;
+    const fallbackCurrent: unknown = es;
 
     for (const k of keys) {
-      if (current && current[k] !== undefined) {
-        current = current[k];
+      if (current && typeof current === "object" && k in (current as Record<string, unknown>)) {
+        current = (current as Record<string, unknown>)[k];
       } else {
         current = undefined;
         break;
       }
     }
-    
-    if (current === undefined && language === "en") {
+
+    if (current === undefined && effectiveLanguage === "en") {
       current = fallbackCurrent;
       for (const k of keys) {
-        if (current && current[k] !== undefined) {
-          current = current[k];
+        if (current && typeof current === "object" && k in (current as Record<string, unknown>)) {
+          current = (current as Record<string, unknown>)[k];
         } else {
           return key;
         }
@@ -77,25 +78,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     let result = current;
     if (params) {
       Object.entries(params).forEach(([k, v]) => {
-        if (typeof v === 'string' || typeof v === 'number') {
-          result = result.replace(new RegExp(`{${k}}`, 'g'), String(v));
-        }
+        result = result.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
       });
     }
     return result;
-  };
+  }, [effectiveLanguage]);
 
-  // Para evitar hydration mismatch
-  if (!mounted) {
-    return (
-      <LanguageContext.Provider value={{ language: "es", setLanguage, t }}>
-        {children}
-      </LanguageContext.Provider>
-    );
-  }
+  const contextValue = useMemo(
+    () => ({ language: effectiveLanguage, setLanguage, t }),
+    [effectiveLanguage, setLanguage, t]
+  );
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider value={contextValue}>
       {children}
     </LanguageContext.Provider>
   );
