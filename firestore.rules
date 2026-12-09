@@ -209,5 +209,24 @@ service cloud.firestore {
         && request.resource.data.expiresAt > request.time
         && request.resource.data.expiresAt <= request.time + duration.value(31, 'd');
     }
+
+    match /acquisition_events/{userId} {
+      allow read, update: if false;
+      allow create: if isAuthenticated()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['uid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'landingPath', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.utm_source is string
+        && request.resource.data.utm_source.size() >= 1 && request.resource.data.utm_source.size() <= 64
+        && request.resource.data.utm_medium is string && request.resource.data.utm_medium.size() <= 64
+        && request.resource.data.utm_campaign is string && request.resource.data.utm_campaign.size() <= 64
+        && request.resource.data.utm_content is string && request.resource.data.utm_content.size() <= 64
+        && request.resource.data.utm_term is string && request.resource.data.utm_term.size() <= 64
+        && request.resource.data.landingPath is string
+        && request.resource.data.landingPath.size() >= 1 && request.resource.data.landingPath.size() <= 120
+        && 'createdAt' in request.resource.data
+        && isRecentTimestamp(request.resource.data.createdAt);
+      allow delete: if isAuthenticated() && request.auth.uid == userId;
+    }
   }
 }

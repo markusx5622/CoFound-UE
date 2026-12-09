@@ -15,6 +15,7 @@ import InitialsAvatar from "@/components/InitialsAvatar";
 import { useLanguage } from "@/context/LanguageContext";
 import { reportClientError } from "@/lib/error-logger";
 import { sanitizeString, sanitizeStringArray } from "@/lib/firestore-guards";
+import { clearUtmSyncFlag, getSuggestedCampusFromUtm } from "@/lib/utm";
 
 const SUGGESTED_SKILLS = [
   "Desarrollo Web",
@@ -72,6 +73,11 @@ export default function MiPerfil() {
             setCampus(initialCampus);
             setBio(sanitizeString(data.bio));
             setSkills(sanitizeStringArray(data.skills, 20));
+          } else {
+            const suggestedCampus = getSuggestedCampusFromUtm();
+            if (suggestedCampus) {
+              setCampus(suggestedCampus);
+            }
           }
         }
       } catch (error) {
@@ -191,8 +197,10 @@ export default function MiPerfil() {
       });
       await Promise.all(projPromises);
 
-      // 3. Eliminar perfil público
+      // 3. Eliminar perfil público y atribución UTM (RGPD)
       await deleteDoc(doc(db, "users", user.uid));
+      await deleteDoc(doc(db, "acquisition_events", user.uid));
+      clearUtmSyncFlag(user.uid);
 
       // 4. Eliminar usuario en Firebase Auth (con sesión recién reautenticada)
       await deleteUser(user);

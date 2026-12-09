@@ -1253,4 +1253,79 @@ describe("CoFound-UE Firestore Rules", () => {
       await assertSucceeds(appRef.delete());
     });
   });
+
+  describe("Acquisition Events Collection (UTM)", () => {
+    const validEvent = (uid: string, utmSource = "campus_turia") => ({
+      uid,
+      utm_source: utmSource,
+      utm_medium: "poster",
+      utm_campaign: "launch_11d",
+      utm_content: "",
+      utm_term: "",
+      landingPath: "/",
+      createdAt: new Date(),
+    });
+
+    it("permite crear una única vez al propio usuario verificado y bloquea lecturas y actualizaciones", async () => {
+      const dbUser1 = getAuthContext("user_turia", "turia@live.uem.es").firestore();
+      const dbUser2 = getAuthContext("user_alameda", "alameda@live.uem.es").firestore();
+      const ref1 = dbUser1.collection("acquisition_events").doc("user_turia");
+
+      // Crear evento propio válido funciona
+      await assertSucceeds(ref1.set(validEvent("user_turia", "campus_turia")));
+
+      // Lectura siempre bloqueada (privacidad)
+      await assertFails(ref1.get());
+      await assertFails(dbUser2.collection("acquisition_events").doc("user_turia").get());
+
+      // Actualización / sobreescritura bloqueada (inmutabilidad)
+      await assertFails(ref1.set(validEvent("user_turia", "campus_alameda")));
+      await assertFails(ref1.update({ utm_source: "campus_alameda" }));
+
+      // Otro usuario no puede crear evento para user_turia
+      await assertFails(
+        dbUser2.collection("acquisition_events").doc("user_turia").set(validEvent("user_turia", "campus_alameda"))
+      );
+    });
+
+    it("bloquea usuarios no verificados, campos extra o payloads inválidos", async () => {
+      const dbUnverified = getUnverifiedAuthContext("unv1", "unv1@live.uem.es").firestore();
+      const dbUser = getAuthContext("user_ok", "ok@live.uem.es").firestore();
+
+      await assertFails(
+        dbUnverified.collection("acquisition_events").doc("unv1").set(validEvent("unv1"))
+      );
+
+      // uid distinto
+      await assertFails(
+        dbUser.collection("acquisition_events").doc("user_ok").set(validEvent("otro_uid"))
+      );
+
+      // utm_source vacío
+      await assertFails(
+        dbUser.collection("acquisition_events").doc("user_ok").set(validEvent("user_ok", ""))
+      );
+
+      // campo extra no permitido
+      await assertFails(
+        dbUser.collection("acquisition_events").doc("user_ok").set({
+          ...validEvent("user_ok"),
+          email: "ok@live.uem.es",
+        })
+      );
+    });
+
+    it("permite al usuario borrar su propio evento (RGPD) pero no el de otro", async () => {
+      const dbUser1 = getAuthContext("user_del_1", "del1@live.uem.es").firestore();
+      const dbUser2 = getAuthContext("user_del_2", "del2@live.uem.es").firestore();
+
+      await assertSucceeds(
+        dbUser1.collection("acquisition_events").doc("user_del_1").set(validEvent("user_del_1", "campus_alameda"))
+      );
+      await assertFails(dbUser2.collection("acquisition_events").doc("user_del_1").delete());
+      await assertSucceeds(dbUser1.collection("acquisition_events").doc("user_del_1").delete());
+      // Borrado idempotente incluso si el documento no existe (caso usuarios previos sin evento)
+      await assertSucceeds(dbUser2.collection("acquisition_events").doc("user_del_2").delete());
+    });
+  });
 });

@@ -9,6 +9,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { Analytics } from "@vercel/analytics/react";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import PwaInstallPrompt from "@/components/PwaInstallPrompt";
+import UtmTracker from "@/components/UtmTracker";
 import MotionProvider from "@/components/MotionProvider";
 import { SITE_URL } from "@/lib/site";
 
@@ -143,6 +144,7 @@ export default function RootLayout({
             <AuthProvider>
               <ServiceWorkerRegister />
               <PwaInstallPrompt />
+              <UtmTracker />
               <div className="fixed inset-0 w-full h-full z-0 pointer-events-none">
                 <ParticleBackground />
               </div>
