@@ -572,5 +572,27 @@ export const en: Dictionary = {
       s7Title: "7. Security Measures",
       s7P1: "CoFound UE has adopted the necessary technical and organizational measures to guarantee the security of personal data and prevent its alteration, loss, processing, or unauthorized access, taking into account the state of technology, the nature of the stored data, and the risks to which they are exposed. All website traffic is encrypted under the SSL/HTTPS protocol."
     }
+  },
+  authAction: {
+    verifyingTitle: "Verifying your account...",
+    verifyingDesc: "Just a second while we confirm your European University institutional email.",
+    verifiedTitle: "Email verified!",
+    verifiedDesc: "Your CoFound UE account is now active. You can enter the board, publish ideas, and connect with other students.",
+    goToDashboardBtn: "Enter CoFound UE",
+    resetTitle: "Create your new password",
+    resetDescPrefix: "Enter a new password for your account ",
+    newPasswordLabel: "New password",
+    confirmPasswordLabel: "Confirm new password",
+    passwordPlaceholder: "Minimum 8 characters",
+    passwordTooShort: "Password must be at least 8 characters long.",
+    passwordMismatch: "Passwords do not match.",
+    savePasswordBtn: "Save new password",
+    savingPasswordBtn: "Saving...",
+    resetSuccessTitle: "Password updated!",
+    resetSuccessDesc: "You can now sign in to CoFound UE with your new password.",
+    goToLoginBtn: "Go to Sign In",
+    invalidTitle: "Expired or invalid link",
+    invalidDesc: "This link has already been used or has expired. You can request a new one from CoFound UE.",
+    backHomeBtn: "Back to CoFound UE"
   }
 };

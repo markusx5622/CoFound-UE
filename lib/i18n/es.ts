@@ -570,6 +570,28 @@ export const es = {
       s7Title: "7. Medidas de Seguridad",
       s7P1: "CoFound UE ha adoptado las medidas de índole técnica y organizativa necesarias para garantizar la seguridad de los datos de carácter personal y evitar su alteración, pérdida, tratamiento o acceso no autorizado, habida cuenta del estado de la tecnología, la naturaleza de los datos almacenados y los riesgos a que están expuestos. Todo el tráfico de la web se encuentra cifrado bajo protocolo SSL/HTTPS."
     }
+  },
+  authAction: {
+    verifyingTitle: "Verificando tu cuenta...",
+    verifyingDesc: "Un segundo mientras confirmamos tu correo institucional de la Universidad Europea.",
+    verifiedTitle: "¡Correo verificado!",
+    verifiedDesc: "Tu cuenta de CoFound UE ya está activa. Ya puedes entrar al tablón, publicar ideas y conectar con otros estudiantes.",
+    goToDashboardBtn: "Entrar a CoFound UE",
+    resetTitle: "Crea tu nueva contraseña",
+    resetDescPrefix: "Introduce una nueva contraseña para tu cuenta ",
+    newPasswordLabel: "Nueva contraseña",
+    confirmPasswordLabel: "Confirmar nueva contraseña",
+    passwordPlaceholder: "Mínimo 8 caracteres",
+    passwordTooShort: "La contraseña debe tener al menos 8 caracteres.",
+    passwordMismatch: "Las contraseñas no coinciden.",
+    savePasswordBtn: "Guardar nueva contraseña",
+    savingPasswordBtn: "Guardando...",
+    resetSuccessTitle: "¡Contraseña actualizada!",
+    resetSuccessDesc: "Ya puedes iniciar sesión en CoFound UE con tu nueva contraseña.",
+    goToLoginBtn: "Ir a Iniciar Sesión",
+    invalidTitle: "Enlace caducado o no válido",
+    invalidDesc: "Este enlace ya ha sido utilizado o ha expirado. Puedes solicitar uno nuevo desde CoFound UE.",
+    backHomeBtn: "Volver a CoFound UE"
   }
 };
 
