@@ -204,7 +204,6 @@ CoFound-UE/
 │   └── rules.test.ts                     # 41 Firestore security rules tests with Vitest and local emulator
 ├── .eslintrc.json                        # ESLint configuration (next/core-web-vitals)
 ├── .nvmrc                                # Pinned Node.js version for development and CI (Node 20)
-├── CoFound UE — Protocolo de Smoke Test.md # Pre-pilot manual testing protocol (v2.1)
 ├── firebase.json                         # Firebase configuration and local emulator ports
 ├── firestore.indexes.json                # Firestore composite index definitions
 ├── firestore.rules                       # Firestore security rules (verified email, demo-* block, messaging)

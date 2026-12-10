@@ -201,7 +201,6 @@ CoFound-UE/
 │   └── rules.test.ts                     # 41 tests de reglas Firestore con Vitest y emulador local
 ├── .eslintrc.json                        # Configuración de ESLint (next/core-web-vitals)
 ├── .nvmrc                                # Versión de Node.js fijada para desarrollo y CI (Node 20)
-├── CoFound UE — Protocolo de Smoke Test.md # Protocolo de pruebas pre-piloto (v2.1)
 ├── firebase.json                         # Configuración de Firebase y emuladores locales
 ├── firestore.indexes.json                # Definición de índices compuestos de Firestore
 ├── firestore.rules                       # Reglas de seguridad de Firestore (email verificado, bloqueo demo-* y mensajería)

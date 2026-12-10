@@ -20,8 +20,14 @@ yarn-error.log*
 firestore-debug.log*
 firebase-debug.log*
 
-# local env files
-.env*.local
+# env & credentials (never commit secrets or service accounts)
+.env
+.env.*
+!.env.example
+*service-account*.json
+*firebase-adminsdk*.json
+*.pem
+*.key
 
 # Vercel
 .vercel
@@ -30,16 +36,15 @@ firebase-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# internal documentation
+# internal documentation, QA protocols & local AI agent tooling
 Contexto CoFound UE — Handoff.md
+CoFound UE — Protocolo de Smoke Test.md
+*Smoke Test*.md
+.agents/
+scratch/
 
-# marketing exported campaign renders (keep copy.md, design.html and marketing/assets/ versioned)
-marketing/**/*.png
-marketing/**/*.jpg
-marketing/**/*.webp
-marketing/**/*.mp4
-marketing/**/*.mov
-!marketing/assets/**
-!marketing/assets/**/*.png
-!marketing/assets/**/*.jpg
-!marketing/assets/**/*.webp
+# internal marketing campaigns, events & decks (keep only public brand/README assets)
+marketing/*
+!marketing/assets/
+marketing/assets/refs/
+marketing/assets/screenshots/README.md
