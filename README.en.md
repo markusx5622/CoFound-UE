@@ -9,7 +9,7 @@
   ### *The Exclusive Co-Founders and Talent Platform for the European University*
 
   [![Production](https://img.shields.io/badge/Live-www.cofoundue.es-E60000?style=for-the-badge)](https://www.cofoundue.es)
-  [![CI Tests](https://img.shields.io/badge/Firestore_Tests-41%2F41_Passing-10B981?style=for-the-badge&logo=vitest&logoColor=white)](#-testing)
+  [![CI Tests](https://img.shields.io/badge/CI_Tests-49%2F49_Passing-10B981?style=for-the-badge&logo=vitest&logoColor=white)](#-testing)
   [![Next.js](https://img.shields.io/badge/Next.js-14.2.0-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
   [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
   [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
@@ -85,7 +85,7 @@ To resolve this friction, **CoFound UE** was created: a full-stack web platform 
 
 | Module | Description | Key Technology |
 | :--- | :--- | :--- |
-| **🛡️ Restricted Auth** | Registration and sign-in validated for European University institutional emails with mandatory email verification (hard-gate in UI and Firestore rules), password visibility toggle, email enumeration protection, and domain/API-restricted Google Cloud API Key. | Firebase Auth, GCP API Restrictions & TypeScript regex |
+| **🛡️ Restricted Auth** | Registration and sign-in validated for European University institutional emails with mandatory email verification (hard-gate in UI and Firestore rules), branded `/auth/action` handler for email verification and password reset, password visibility toggle, email enumeration protection, `SPF`/`DKIM` DNS email authentication, and domain/API-restricted Google Cloud API Key. | Firebase Auth, GCP API Restrictions & TypeScript regex |
 | **🎨 Immersive Interface** | Modern dark-mode aesthetics featuring fluid particle canvas (optimized on mobile respecting `prefers-reduced-motion`), `2×2` Turia × Alameda team equations showcase, glassmorphism effects, and UE institutional accents (`#E60000`). | Tailwind CSS, Framer Motion & HTML5 Canvas |
 | **👤 Student Profiles** | Comprehensive student profile management with locally generated initials avatars, onboarding banner, quick skill chips, public profile link, profile completeness guard before applying, and campus selection (Turia and Alameda during the pilot). | Firestore Document Merge, InitialsAvatar & Sonner Toasts |
 | **💡 Project Marketplace** | Real-time board with clearable search, live result counter, category & *Hide examples* filters, share button, and official showcase (`demo-cofound-ue`) with `Example` badge protected in rules against applications. | Firestore Queries & Lucide Icons |
@@ -131,6 +131,7 @@ CoFound-UE/
 │   └── workflows/
 │       └── ci.yml                        # CI pipeline: lint, emulator tests, build
 ├── app/                                  # Main routes and pages (Next.js App Router)
+│   ├── auth/action/                      # Branded email verification and password reset handler
 │   ├── dashboard/                        # Student main hub (Project marketplace)
 │   │   ├── mensajes/                     # Real-time direct chat between creators and applicants
 │   │   ├── mis-postulaciones/            # Sent applications tracker
@@ -149,9 +150,8 @@ CoFound-UE/
 │   │   ├── [uid]/                        # Public profile view for other students
 │   │   └── page.tsx                      # Personal info, campus, skills management, and GDPR account deletion
 │   ├── error.tsx                         # Global error recovery boundary and client error telemetry
-│   ├── favicon.ico                       # Application icon for App Router routes
 │   ├── globals.css                       # Global styles and Tailwind extensions
-│   ├── layout.tsx                        # Root layout with JSON-LD, particle background, PWA, and Toaster
+│   ├── layout.tsx                        # Root layout with JSON-LD, particle background, PWA, UTM, and Toaster
 │   ├── manifest.ts                       # PWA metadata generator (Web App Manifest)
 │   ├── page.tsx                          # Landing Page with integrated Login/Registration form
 │   ├── robots.ts                         # Dynamic robots.txt generator with canonical host
@@ -159,19 +159,23 @@ CoFound-UE/
 ├── components/                           # Reusable UI components
 │   ├── ui/                               # Primitives and base visual elements (Skeleton loaders)
 │   ├── ApplyProjectModal.tsx             # Presentation modal to apply with an automatic first chat message
+│   ├── auth-action-handler.tsx           # Email verification & password reset flow in /auth/action
+│   ├── auth-reset-form.tsx               # New password form with client-side validation
 │   ├── campus-feed-preview.tsx           # 2×2 Team Equations grid (Turia × Alameda)
 │   ├── ConfirmModal.tsx                  # Accessible confirmation modal (replaces window.confirm)
-│   ├── footer.tsx                        # Footer with legal links and public GitHub repository link
+│   ├── footer.tsx                        # Footer with legal links and official socials (GitHub, IG, LinkedIn)
 │   ├── hero-section.tsx                  # Main welcome and high-impact visual section
 │   ├── how-it-works.tsx                  # Step-by-step platform walkthrough
 │   ├── InitialsAvatar.tsx                # Local initials avatar generator (privacy by design)
 │   ├── LanguageSelector.tsx              # ES/EN language switcher with persistence
-│   ├── Navbar.tsx                        # Responsive navigation bar with user state
+│   ├── MotionProvider.tsx                # Global Framer Motion config respecting reduced-motion
+│   ├── Navbar.tsx                        # Responsive navigation bar with user state and live badges
 │   ├── particle-background.tsx           # HTML5 Canvas particle matrix effect (desktop & lightweight mobile)
 │   ├── ProtectedRoute.tsx                # Private route guardian with verified email hard-gate
 │   ├── PwaInstallPrompt.tsx              # Non-invasive PWA install prompt (session, 30d dismiss, standalone)
 │   ├── ServiceWorkerRegister.tsx         # PWA Service Worker registration in production
-│   └── student-faq.tsx                   # Student FAQ accordion on Landing
+│   ├── student-faq.tsx                   # Student FAQ accordion on Landing
+│   └── UtmTracker.tsx                    # Campus UTM attribution capture and safe Firestore sync
 ├── context/                              # Global React contexts
 │   ├── AuthContext.tsx                   # User authentication provider and hook
 │   └── LanguageContext.tsx               # Internationalization (ES/EN) provider and hook
@@ -187,21 +191,23 @@ CoFound-UE/
 │   ├── error-logger.ts                   # Native client error telemetry to Firestore (PII-free)
 │   ├── firebase.ts                       # Firebase SDK, Auth, and Firestore initialization
 │   ├── firestore-guards.ts               # Safe Firestore sanitization and deletion helpers
-│   └── site.ts                           # SITE_URL constant, single source of truth for canonical domain
+│   ├── site.ts                           # SITE_URL constant, single source of truth for canonical domain
+│   └── utm.ts                            # UTM parameter sanitization, 30d TTL, and campus auto-suggestion
 ├── public/                               # Static assets and PWA files
 │   ├── icons/                            # Responsive and maskable PWA icons
-│   ├── CoFoundUE_banner.png              # Brand banner (README / landing)
+│   ├── CoFoundUE_banner_v2.png           # Brand banner v2 (README / landing)
 │   ├── CoFoundUE_logo.png                # Official CoFound UE logo
 │   ├── Diagrama_CoFoundUE.png            # Architecture flowchart (optimized to ~272 KB)
 │   ├── favicon.ico                       # Public platform favicon
 │   ├── og-image.jpg                      # Optimized OpenGraph preview image (1200x630)
-│   └── sw.js                             # Service Worker for PWA offline caching
+│   └── sw.js                             # Service Worker v4 for PWA offline caching & fallback
 ├── scripts/                              # Local development & showcase sync utilities
 │   ├── demo-showcase-data.mjs            # Official showcase dataset (profile + 6 example projects)
 │   ├── seed-database.mjs                 # Example projects seed script (local emulator only, supports --dry-run)
 │   └── sync-demo-showcase.mjs            # Official showcase synchronizer (dry-run by default, --apply-prod)
-├── tests/                                # Automated test suite
-│   └── rules.test.ts                     # 41 Firestore security rules tests with Vitest and local emulator
+├── tests/                                # Automated test suite (49 CI tests)
+│   ├── rules.test.ts                     # 44 Firestore security rules tests with Vitest and local emulator
+│   └── utm.test.ts                       # 5 unit tests for UTM sanitization and campus attribution
 ├── .eslintrc.json                        # ESLint configuration (next/core-web-vitals)
 ├── .nvmrc                                # Pinned Node.js version for development and CI (Node 20)
 ├── firebase.json                         # Firebase configuration and local emulator ports
@@ -436,6 +442,15 @@ erDiagram
         timestamp createdAt
         timestamp expiresAt
     }
+
+    ACQUISITION_EVENTS {
+        string uid PK
+        string utm_source
+        string utm_medium
+        string utm_campaign
+        string landingPath
+        timestamp createdAt
+    }
 ```
 
 ---
@@ -458,7 +473,7 @@ In the project directory, you can run:
 
 ## 🧪 Testing
 
-The project includes an automated unit testing environment configured with **Vitest** and the local Firestore Emulator to rigorously validate security rules (`firestore.rules`). The current test suite consists of **41 tests** validating access control, user directory scraping prevention (`allow list: if false`), backend institutional domain enforcement, GDPR email protection and legacy profile migration, chat anti-spoofing and read-only lock on rejected applications, referential integrity and deterministic uniqueness (`{projectId}_{applicantId}`), blocking applications to official `demo-*` projects, atomic apply-with-intro-message and pending application withdrawal, full 4-account E2E lifecycle, strict array-element and `request.time` validation, closed schema allowlists (`keys().hasOnly`), TTL retention on client error logs, and the rejection of unverified users.
+The project includes an automated testing environment configured with **Vitest** and the local Firestore Emulator to rigorously validate both security rules (`firestore.rules`) and UTM attribution logic (`lib/utm.ts`). The current test suite consists of **49 tests** (`44` Firestore rules tests + `5` UTM unit tests) validating access control, user directory scraping prevention (`allow list: if false`), backend institutional domain enforcement, GDPR email protection and legacy profile migration, chat anti-spoofing and read-only lock on rejected applications, referential integrity and deterministic uniqueness (`{projectId}_{applicantId}`), blocking applications to official `demo-*` projects, atomic apply-with-intro-message and pending application withdrawal, full 4-account E2E lifecycle, strict array-element and `request.time` validation, closed schema allowlists (`keys().hasOnly`), `acquisition_events` attribution with GDPR erasure, TTL retention on client error logs, and the rejection of unverified users.
 
 ### Run tests locally
 Make sure dependencies are installed (`npm install`). To launch the emulator and execute the test suite, run:
@@ -483,7 +498,7 @@ The platform incorporates a multi-layer validation engine to safeguard the unive
 3. **Strict Security Rules (`firestore.rules`):**
    Granular access in Firestore: users can only edit their own profile (forbidding injecting or altering the `email` field in public documents and automatically stripping any legacy `email` field on save), creators manage their projects, and the messages subcollection is strictly limited to the two participants of the application (creator and applicant), preventing any unauthorized access. In production, `isAuthenticated()` requires `request.auth.token.email_verified == true`: unverified users are blocked from direct SDK/REST requests; and rules validate write fields: title 3–100 chars, description 20–1500 chars, 1–10 profiles, `creatorName` mandatory, messages 1–1000 chars.
 4. **Automated CI Coverage:**
-   The **41-test** suite (`tests/rules.test.ts`, Vitest + emulator) covers role-based access control, user directory scraping prevention, institutional domain enforcement in rules, profile `email` protection and migration, chat anti-spoofing and rejection lock, application referential integrity and deterministic uniqueness, `demo-*` application blocking, atomic apply-with-intro-message and pending withdrawal, 4-account E2E lifecycle, array-element and timestamp validation, closed schema allowlists (`keys().hasOnly`), atomic message batches, telemetry TTL, and unverified user rejection. CI executes this on every push to main.
+   The **49-test** suite (`44` in `tests/rules.test.ts` + `5` in `tests/utm.test.ts`, Vitest + emulator) covers role-based access control, user directory scraping prevention, institutional domain enforcement in rules, profile `email` protection and migration, chat anti-spoofing and rejection lock, application referential integrity and deterministic uniqueness, `demo-*` application blocking, atomic apply-with-intro-message and pending withdrawal, 4-account E2E lifecycle, array-element and timestamp validation, closed schema allowlists (`keys().hasOnly`), atomic message batches, UTM attribution with GDPR deletion, telemetry TTL, and unverified user rejection. CI executes this on every push to main.
 5. **Production Hardening (Phase 3):**
    Google Cloud Browser API Key restricted to 4 authorized origins and 4 Firebase APIs, Firebase Auth Email Enumeration Protection and password policy (minimum 8 characters) active, plus 7 HTTP security headers and strict Content-Security-Policy (CSP) in `next.config.mjs`.
 
@@ -512,10 +527,11 @@ The roadmap of **CoFound UE** is structured into strategic phases designed to co
   * **Phase 3A:** Installable PWA, custom domain (`www.cofoundue.es`), technical SEO (Sitemap, Robots), and CI with automated Firestore rules tests.
   * **Phase 3B:** Security hardening (verified email enforced in rules and UI hard-gate), SEO unification to canonical domain `www.cofoundue.es` (metadataBase, og:url, canonical, 308 redirect from Vercel subdomain), orphaned asset cleanup (−8.2 MB), non-invasive PWA prompt, and pilot expansion to Turia and Alameda campuses.
   * **Phase 3C:** Full ES/EN internationalization with language selector and typed dictionaries, GDPR privacy (public email hiding, affirmative registration consent, password re-authentication before cascading account erasure, and 30-day TTL diagnostics), JSON-LD structured data, blocking ESLint and SHA-pinned Actions in CI, Firestore security hardening (backend institutional domain check, user directory scraping block, application referential integrity and deterministic uniqueness, array-element and `request.time` checks, closed `keys().hasOnly` schema allowlists, chat anti-spoofing and rejection lock), Content-Security-Policy (CSP) and HTTP security headers, and local emulator example seed script.
-  * **Phase 3D (Pre-Pilot):** Phase 3 console hardening (origin/API-restricted API Key and email enumeration protection), official `demo-cofound-ue` showcase (`Example` badge, rules block, and dedicated sync script), UX/QoL upgrades (onboarding banner, presentation modal with automatic first chat message, pending application withdrawal, guided project template, quick chips, `ConfirmModal`, password visibility toggle, *Hide examples* filter, share button, and chat enhancements), Landing redesign featuring Turia × Alameda (`2×2`), 2-layer project translation (`Layer 1` native + `Layer 2` zero-dependency on-demand), Smoke Test v2.1 protocol, and test suite expanded to **41 tests**.
+  * **Phase 3D (Pre-Pilot):** Phase 3 console hardening (origin/API-restricted API Key and email enumeration protection), official `demo-cofound-ue` showcase (`Example` badge, rules block, and dedicated sync script), UX/QoL upgrades (onboarding banner, presentation modal with automatic first chat message, pending application withdrawal, guided project template, quick chips, `ConfirmModal`, password visibility toggle, *Hide examples* filter, share button, and chat enhancements), Landing redesign featuring Turia × Alameda (`2×2`), 2-layer project translation (`Layer 1` native + `Layer 2` zero-dependency on-demand), and test suite expanded to 41 tests.
+  * **Phase 4 (Production Launch & Consolidation — Dec. 2026):** Branded `/auth/action` handler for institutional email verification and password reset (`AuthActionHandler` + `AuthResetForm`) backed by `SPF`/`DKIM` DNS authentication, campus UTM attribution (`UtmTracker`, `lib/utm.ts`, automatic campus pre-selection in `/perfil`, and `acquisition_events` collection enforced in rules with GDPR cascading deletion), Service Worker `sw.js v4` (`cofound-static-v4`) with offline fallback, chat and i18n listener stabilization, explicit warning on failed intro note, official social links (`LinkedIn`, `Instagram`, `GitHub`) in Footer and Organization JSON-LD `sameAs`, versioned favicons (`?v=2`), public repository security audit and cleanup, CI suite expanded to **49 automated tests** (`44` Firestore rules + `5` UTM unit tests), and **public pilot launch at Turia and Alameda campuses**.
 
 * **In Progress / Upcoming Phases:**
-  * Smoke test v2.1 execution and pilot launch at Turia and Alameda campuses.
+  * Gathering user feedback and iterating with early adopters in the Valencia pilot (Turia & Alameda).
   * Transactional email notifications.
   * Advanced global project and talent search.
   * Creator metrics dashboard.
