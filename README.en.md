@@ -59,11 +59,13 @@ To resolve this friction, **CoFound UE** was created: a full-stack web platform 
 ## 🎬 Presentation Video (30 s)
 
 <p align="center">
-  <video src="marketing/assets/CoFoundUE_Video_Presentacion_1920x1080.mp4" width="100%" controls></video>
+  <a href="https://github.com/markusx5622/CoFound-UE/raw/main/marketing/assets/CoFoundUE_Video_Presentacion_1920x1080.mp4">
+    <img src="marketing/assets/opengraph-1200x630.png" alt="Watch CoFound UE presentation video (30 s · Full HD)" width="100%" />
+  </a>
 </p>
 
 <p align="center">
-  <sub>Visual overview of the problem (Turia × Alameda), 3-step flow, and verified access · <a href="marketing/assets/CoFoundUE_Video_Presentacion_1920x1080.mp4">Open video in Full HD</a></sub>
+  <sub>Visual overview of the problem (Turia × Alameda), 3-step flow, and verified access · <a href="https://github.com/markusx5622/CoFound-UE/raw/main/marketing/assets/CoFoundUE_Video_Presentacion_1920x1080.mp4">▶ Watch / Download Full HD Video (30 s)</a></sub>
 </p>
 
 ---
@@ -250,9 +252,8 @@ Official presentation deck (6 slides, 16:9) used for the public launch of CoFoun
 
 ### 🎥 Architecture & Flow Walkthrough Video (1 min)
 
-<p align="center">
-  <video src="marketing/assets/CoFoundUE_Presentacion_Horizontal_1280x720.mp4" width="100%" controls></video>
-</p>
+https://github.com/user-attachments/assets/92791c3f-0542-4e74-bb1a-12d377bbf628
+
 <br/>
 
 The following diagram traces the student's journey across the platform, organized by domain (identity, project collaboration, profiles, and platform experience), alongside the source files backing each node. It is presented as a pre-rendered image for optimal layout clarity; the underlying source code remains available below for inspection:
