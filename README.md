@@ -55,14 +55,10 @@ Ante esta fricción, nace **CoFound UE**: una plataforma web full-stack diseñad
 
 ## 🎬 Vídeo de Presentación (30 s)
 
-<p align="center">
-  <a href="https://github.com/markusx5622/CoFound-UE/raw/main/marketing/assets/CoFoundUE_Video_Presentacion_1920x1080.mp4">
-    <img src="marketing/assets/opengraph-1200x630.png" alt="Ver vídeo de presentación de CoFound UE (30 s · Full HD)" width="100%" />
-  </a>
-</p>
+https://github.com/user-attachments/assets/c8281b05-b464-47d4-9b3b-e4e358778c7e
 
 <p align="center">
-  <sub>Resumen visual del problema (Turia × Alameda), flujo en 3 pasos y acceso verificado · <a href="https://github.com/markusx5622/CoFound-UE/raw/main/marketing/assets/CoFoundUE_Video_Presentacion_1920x1080.mp4">▶ Ver / Descargar vídeo en Full HD (30 s)</a></sub>
+  <sub>Resumen visual del problema (Turia × Alameda), flujo en 3 pasos y acceso verificado</sub>
 </p>
 
 ---

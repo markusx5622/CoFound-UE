@@ -58,14 +58,10 @@ To resolve this friction, **CoFound UE** was created: a full-stack web platform 
 
 ## 🎬 Presentation Video (30 s)
 
-<p align="center">
-  <a href="https://github.com/markusx5622/CoFound-UE/raw/main/marketing/assets/CoFoundUE_Video_Presentacion_1920x1080.mp4">
-    <img src="marketing/assets/opengraph-1200x630.png" alt="Watch CoFound UE presentation video (30 s · Full HD)" width="100%" />
-  </a>
-</p>
+https://github.com/user-attachments/assets/c8281b05-b464-47d4-9b3b-e4e358778c7e
 
 <p align="center">
-  <sub>Visual overview of the problem (Turia × Alameda), 3-step flow, and verified access · <a href="https://github.com/markusx5622/CoFound-UE/raw/main/marketing/assets/CoFoundUE_Video_Presentacion_1920x1080.mp4">▶ Watch / Download Full HD Video (30 s)</a></sub>
+  <sub>Visual overview of the problem (Turia × Alameda), 3-step flow, and verified access</sub>
 </p>
 
 ---
