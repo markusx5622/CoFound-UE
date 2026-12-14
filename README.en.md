@@ -22,12 +22,12 @@
     <strong>Connect with Engineering, Data Science, Design, Business, Marketing, Law, Health, and Sports students to turn university ideas into real projects.</strong>
   </p>
 
+  [Video](#-presentation-video-30-s) •
   [Live Preview](#-live-preview--quick-access) •
   [Key Features](#-key-features) •
   [Architecture](#-project-architecture) •
-  [Flow](#-application-flow) •
-  [Video](#-presentation-video-1-min) •
   [Pitch Deck](#-pitch-deck-turia-campus) •
+  [Flow](#-application-flow) •
   [Installation](#-installation-and-local-setup) •
   [Testing](#-testing) •
   [Roadmap](#-roadmap)
@@ -53,6 +53,18 @@ To resolve this friction, **CoFound UE** was created: a full-stack web platform 
 * **Skill-Based Matchmaking:** Strategic connections between ideators and technical or business builders.
 * **Flexible Formats:** Projects categorized into *Academic Challenges*, *Final Degree Projects (TFGs)*, and *Real Startups*.
 * **Immersive User Experience:** Modern dark-mode interface featuring dynamic real-time particle animations powered by an interactive canvas.
+
+---
+
+## 🎬 Presentation Video (30 s)
+
+<p align="center">
+  <video src="marketing/assets/CoFoundUE_Video_Presentacion_1920x1080.mp4" width="100%" controls></video>
+</p>
+
+<p align="center">
+  <sub>Visual overview of the problem (Turia × Alameda), 3-step flow, and verified access · <a href="marketing/assets/CoFoundUE_Video_Presentacion_1920x1080.mp4">Open video in Full HD</a></sub>
+</p>
 
 ---
 
@@ -226,13 +238,6 @@ CoFound-UE/
 
 </details>
 
-## 🎬 Presentation Video (1 min)
- 
-<p align="center">
-  <video src="marketing/assets/CoFoundUE_Presentacion_Horizontal_1280x720.mp4" width="100%" controls></video>
-</p>
-<br/>
-
 ## 📊 Pitch Deck (Turia Campus)
 
 Official presentation deck (6 slides, 16:9) used for the public launch of CoFound UE during the **Winter Pitches 2026** event organized by Club UEmprende at Turia Campus (December 11, 2026):
@@ -242,7 +247,14 @@ Official presentation deck (6 slides, 16:9) used for the public launch of CoFoun
 <br/>
 
 ## 🔄 Application Flow
- 
+
+### 🎥 Architecture & Flow Walkthrough Video (1 min)
+
+<p align="center">
+  <video src="marketing/assets/CoFoundUE_Presentacion_Horizontal_1280x720.mp4" width="100%" controls></video>
+</p>
+<br/>
+
 The following diagram traces the student's journey across the platform, organized by domain (identity, project collaboration, profiles, and platform experience), alongside the source files backing each node. It is presented as a pre-rendered image for optimal layout clarity; the underlying source code remains available below for inspection:
  
 <p align="center">

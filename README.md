@@ -22,12 +22,12 @@
     <strong>Conecta con estudiantes de Ingeniería, Datos, Diseño, ADE, Marketing, Derecho, Salud y Deporte para transformar ideas universitarias en proyectos reales.</strong>
   </p>
 
+  [Vídeo](#-vídeo-de-presentación-30-s) •
   [Vista en Vivo](#-vista-en-vivo-y-acceso-rápido) •
   [Características](#-características-principales) •
   [Arquitectura](#-arquitectura-del-proyecto) •
-  [Flujo](#-flujo-de-la-aplicación) •
-  [Vídeo](#-vídeo-de-presentación-1-min) •
   [Pitch Deck](#-pitch-deck-campus-turia) •
+  [Flujo](#-flujo-de-la-aplicación) •
   [Instalación](#-instalación-y-configuración-local) •
   [Testing](#-pruebas-testing) •
   [Roadmap](#-roadmap)
@@ -50,6 +50,18 @@ Ante esta fricción, nace **CoFound UE**: una plataforma web full-stack diseñad
 * **Matchmaking por Habilidades:** Conexión estratégica entre creadores de ideas e integradores técnicos o de negocio.
 * **Formatos Flexibles:** Proyectos categorizados en *Retos Académicos*, *TFGs* y *Startups Reales*.
 * **Experiencia de Usuario Inmersiva:** Interfaz en modo oscuro moderna con animaciones dinámicas de partículas en tiempo real mediante canvas interactivo.
+
+---
+
+## 🎬 Vídeo de Presentación (30 s)
+
+<p align="center">
+  <video src="marketing/assets/CoFoundUE_Video_Presentacion_1920x1080.mp4" width="100%" controls></video>
+</p>
+
+<p align="center">
+  <sub>Resumen visual del problema (Turia × Alameda), flujo en 3 pasos y acceso verificado · <a href="marketing/assets/CoFoundUE_Video_Presentacion_1920x1080.mp4">Abrir vídeo en Full HD</a></sub>
+</p>
 
 ---
 
@@ -223,12 +235,6 @@ CoFound-UE/
 
 </details>
 
-## 🎬 Vídeo de Presentación (1 min)
- 
-https://github.com/user-attachments/assets/92791c3f-0542-4e74-bb1a-12d377bbf628
-
-<br/>
-
 ## 📊 Pitch Deck (Campus Turia)
 
 Presentación oficial (6 diapositivas 16:9) utilizada en el lanzamiento público del proyecto durante la jornada **Winter Pitches 2026** del Club UEmprende en el Campus Turia (11 de diciembre de 2026):
@@ -238,7 +244,13 @@ Presentación oficial (6 diapositivas 16:9) utilizada en el lanzamiento público
 <br/>
 
 ## 🔄 Flujo de la Aplicación
- 
+
+### 🎥 Vídeo Explicativo de Arquitectura y Flujo (1 min)
+
+https://github.com/user-attachments/assets/92791c3f-0542-4e74-bb1a-12d377bbf628
+
+<br/>
+
 El siguiente diagrama traza el recorrido funcional del estudiante a través de la plataforma, agrupado por dominio (identidad, colaboración en proyectos, perfiles y experiencia de la app), junto con los ficheros que implementan cada nodo. Se muestra como imagen pre-renderizada porque el grafo tiene demasiadas conexiones cruzadas de largo alcance para que el motor de layout de Mermaid lo ajuste con fidelidad al ancho fijo del visor de GitHub; el código fuente sigue disponible más abajo para poder editarlo:
  
 <p align="center">
