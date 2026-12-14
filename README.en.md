@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="public/CoFoundUE_banner_v2.png"
+  <img src="marketing/assets/opengraph-1200x630.png"
      alt="CoFound UE Banner"
      width="100%" />
 
