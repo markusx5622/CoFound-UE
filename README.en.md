@@ -27,6 +27,7 @@
   [Architecture](#-project-architecture) •
   [Flow](#-application-flow) •
   [Video](#-presentation-video-1-min) •
+  [Pitch Deck](#-pitch-deck-turia-campus) •
   [Installation](#-installation-and-local-setup) •
   [Testing](#-testing) •
   [Roadmap](#-roadmap)
@@ -179,6 +180,8 @@ CoFound-UE/
 ├── context/                              # Global React contexts
 │   ├── AuthContext.tsx                   # User authentication provider and hook
 │   └── LanguageContext.tsx               # Internationalization (ES/EN) provider and hook
+├── docs/                                 # Public documentation and presentations
+│   └── CoFoundUE_WinterPitches_11D.pdf   # Official pitch deck presented at Turia Campus (Dec 11, 2026)
 ├── lib/                                  # Business logic, i18n dictionaries, and utilities
 │   ├── i18n/                             # Dictionary files for bilingual support
 │   │   ├── en.ts                         # English translations (strictly typed)
@@ -228,6 +231,14 @@ CoFound-UE/
 <p align="center">
   <video src="marketing/assets/CoFoundUE_Presentacion_Horizontal_1280x720.mp4" width="100%" controls></video>
 </p>
+<br/>
+
+## 📊 Pitch Deck (Turia Campus)
+
+Official presentation deck (6 slides, 16:9) used for the public launch of CoFound UE during the **Winter Pitches 2026** event organized by Club UEmprende at Turia Campus (December 11, 2026):
+
+> 📄 **[View / Download Pitch Deck PDF (`CoFoundUE_WinterPitches_11D.pdf`)](docs/CoFoundUE_WinterPitches_11D.pdf)**
+
 <br/>
 
 ## 🔄 Application Flow

@@ -27,6 +27,7 @@
   [Arquitectura](#-arquitectura-del-proyecto) •
   [Flujo](#-flujo-de-la-aplicación) •
   [Vídeo](#-vídeo-de-presentación-1-min) •
+  [Pitch Deck](#-pitch-deck-campus-turia) •
   [Instalación](#-instalación-y-configuración-local) •
   [Testing](#-pruebas-testing) •
   [Roadmap](#-roadmap)
@@ -176,6 +177,8 @@ CoFound-UE/
 ├── context/                              # Contextos globales de React
 │   ├── AuthContext.tsx                   # Proveedor y hook de autenticación de usuario
 │   └── LanguageContext.tsx               # Proveedor y hook de internacionalización (ES/EN)
+├── docs/                                 # Documentación y presentaciones públicas
+│   └── CoFoundUE_WinterPitches_11D.pdf   # Pitch deck oficial presentado en Campus Turia (11/12/2026)
 ├── lib/                                  # Lógica de negocio, diccionarios i18n y utilidades
 │   ├── i18n/                             # Diccionarios tipados para soporte bilingüe (ES/EN)
 │   │   ├── en.ts                         # Traducciones al inglés (tipado estricto)
@@ -223,6 +226,14 @@ CoFound-UE/
 ## 🎬 Vídeo de Presentación (1 min)
  
 https://github.com/user-attachments/assets/92791c3f-0542-4e74-bb1a-12d377bbf628
+
+<br/>
+
+## 📊 Pitch Deck (Campus Turia)
+
+Presentación oficial (6 diapositivas 16:9) utilizada en el lanzamiento público del proyecto durante la jornada **Winter Pitches 2026** del Club UEmprende en el Campus Turia (11 de diciembre de 2026):
+
+> 📄 **[Ver / Descargar Pitch Deck en PDF (`CoFoundUE_WinterPitches_11D.pdf`)](docs/CoFoundUE_WinterPitches_11D.pdf)**
 
 <br/>
 
